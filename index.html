@@ -1,0 +1,1395 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Assistência Técnica Mary Cell | Conserto de Celulares e Acessórios</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Fonte Google: Inter & Montserrat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet" />
+  <!-- Ícones Lucide -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Montserrat', 'sans-serif'],
+          },
+          colors: {
+            mary: {
+              orange: '#F36C1D',
+              orangeBright: '#FF6B00',
+              black: '#0B0B0B',
+              dark: '#141414',
+              card: '#1C1C1C',
+              teal: '#3ED1B7',
+            }
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-neutral-50 text-neutral-900 font-sans antialiased selection:bg-mary-orange selection:text-white">
+
+  <!-- Toast / Notificação Flutuante -->
+  <div id="toast-container" class="fixed top-24 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Cabeçalho Fixo -->
+  <header class="sticky top-0 z-40 bg-mary-black/95 backdrop-blur-md text-white border-b border-white/10 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20 gap-3">
+        
+        <!-- Logo Oficial Mary Cell -->
+        <a href="#inicio" class="flex items-center gap-3 shrink-0 group">
+          <div class="relative w-14 h-14 rounded-xl overflow-hidden border-2 border-mary-orange shadow-md group-hover:scale-105 transition-transform">
+            <img id="header-logo-img" alt="Logo Assistência Técnica Mary Cell" class="w-full h-full object-cover" />
+          </div>
+          <div class="hidden sm:block">
+            <span class="block text-[11px] font-bold tracking-widest text-mary-orange uppercase">Assistência Técnica</span>
+            <span class="block font-display font-black text-xl tracking-tight text-white leading-none">MARY CELL</span>
+            <span class="block text-[11px] text-mary-teal font-medium mt-0.5">(28) 99949-4380</span>
+          </div>
+        </a>
+
+        <!-- Navegação Desktop -->
+        <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold">
+          <a href="#inicio" class="text-neutral-200 hover:text-mary-orange transition-colors">Início</a>
+          <a href="#servicos" class="text-neutral-200 hover:text-mary-orange transition-colors">Serviços de Conserto</a>
+          <a href="#orcamento" class="text-neutral-200 hover:text-mary-orange transition-colors">Orçamento Online</a>
+          <a href="#acessorios" class="text-neutral-200 hover:text-mary-orange transition-colors">Acessórios</a>
+        </nav>
+
+        <!-- Barra de Busca Desktop & Mobile -->
+        <div class="flex-1 max-w-xs md:max-w-sm">
+          <div class="relative">
+            <input
+              type="text"
+              id="global-search"
+              placeholder="Buscar acessório ou serviço..."
+              class="w-full bg-white/10 text-white placeholder-neutral-400 text-sm rounded-full pl-10 pr-4 py-2 border border-white/15 focus:outline-none focus:border-mary-orange focus:bg-white/15 transition-all"
+            />
+            <i data-lucide="search" class="w-4 h-4 text-neutral-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+          </div>
+        </div>
+
+        <!-- Ações Direita: Carrinho e Menu Mobile -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <button
+            onclick="toggleCart(true)"
+            aria-label="Abrir carrinho de compras"
+            class="relative flex items-center gap-2 bg-mary-orange hover:bg-mary-orangeBright text-white font-bold px-3.5 py-2.5 rounded-xl shadow-md transition-all active:scale-95"
+          >
+            <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+            <span class="hidden md:inline text-sm">Carrinho</span>
+            <span id="cart-badge" class="bg-mary-black text-mary-teal text-xs font-extrabold px-2 py-0.5 rounded-full">0</span>
+          </button>
+
+          <button
+            id="mobile-menu-btn"
+            onclick="toggleMobileMenu()"
+            aria-label="Abrir menu"
+            class="lg:hidden p-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-colors"
+          >
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Menu Mobile -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-mary-dark border-t border-white/10 px-4 py-4 space-y-2">
+      <a href="#inicio" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sm font-semibold text-white hover:bg-mary-orange">Início</a>
+      <a href="#servicos" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sm font-semibold text-white hover:bg-mary-orange">Serviços de Conserto</a>
+      <a href="#orcamento" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sm font-semibold text-white hover:bg-mary-orange">Orçamento Online</a>
+      <a href="#acessorios" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sm font-semibold text-white hover:bg-mary-orange">Acessórios</a>
+    </div>
+  </header>
+
+  <!-- Seção Hero -->
+  <section id="inicio" class="relative overflow-hidden bg-mary-black text-white">
+    <!-- Detalhe diagonal inspirado na logo -->
+    <div class="absolute inset-0 pointer-events-none opacity-20">
+      <div class="w-full h-full bg-gradient-to-br from-mary-orange via-transparent to-mary-teal/30"></div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        
+        <!-- Texto Principal -->
+        <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-mary-orange/20 border border-mary-orange/40 text-mary-orange text-xs sm:text-sm font-bold">
+            <span class="w-2 h-2 rounded-full bg-mary-teal animate-ping"></span>
+            Diagnóstico Rápido • Peças de Alta Qualidade • Garantia
+          </div>
+
+          <h1 class="font-display font-black text-3xl sm:text-5xl lg:text-6xl leading-tight tracking-tight">
+            Seu celular novo de novo na <span class="text-mary-orange">Mary Cell</span>
+          </h1>
+
+          <p class="text-neutral-300 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+            Especialistas em troca de tela, bateria, conector de carga e reparo avançado em placas. Conte também com nossa linha completa de capinhas, películas 3D, carregadores turbo e fones.
+          </p>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+            <a
+              href="https://wa.me/5528999494380?text=Ol%C3%A1%20Mary%20Cell!%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento%20para%20meu%20celular."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-mary-orange hover:bg-mary-orangeBright text-white font-extrabold px-7 py-4 rounded-2xl shadow-lg shadow-mary-orange/30 transition-all hover:-translate-y-0.5"
+            >
+              <i data-lucide="message-circle" class="w-5 h-5"></i>
+              Solicitar Orçamento no WhatsApp
+            </a>
+            <a
+              href="#acessorios"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white border border-white/20 font-bold px-7 py-4 rounded-2xl transition-all"
+            >
+              <i data-lucide="smartphone" class="w-5 h-5 text-mary-teal"></i>
+              Ver Acessórios
+            </a>
+          </div>
+
+          <!-- Selos Rápidos -->
+          <div class="grid grid-cols-3 gap-3 pt-4 max-w-lg mx-auto lg:mx-0 border-t border-white/10">
+            <div>
+              <span class="block font-display font-black text-xl sm:text-2xl text-mary-teal">+3.500</span>
+              <span class="text-xs text-neutral-400">Aparelhos Reparados</span>
+            </div>
+            <div>
+              <span class="block font-display font-black text-xl sm:text-2xl text-mary-orange">90 Dias</span>
+              <span class="text-xs text-neutral-400">Garantia em Serviços</span>
+            </div>
+            <div>
+              <span class="block font-display font-black text-xl sm:text-2xl text-white">Express</span>
+              <span class="text-xs text-neutral-400">Reparos no Mesmo Dia</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card Logo Oficial em Destaque + Exportador Base64 -->
+        <div class="lg:col-span-5 flex flex-col items-center">
+          <div class="bg-mary-card p-5 sm:p-6 rounded-3xl border border-white/15 shadow-2xl max-w-sm w-full">
+            <div class="relative rounded-2xl overflow-hidden border-2 border-mary-orange shadow-lg aspect-square bg-mary-black">
+              <img id="hero-logo-img" alt="Identidade Visual Assistência Técnica Mary Cell" class="w-full h-full object-contain" />
+            </div>
+            <div class="mt-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+              <span class="text-xs text-neutral-400 font-medium">Logo Oficial PNG (iVBOR Base64)</span>
+              <button
+                onclick="copyLogoBase64()"
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 text-xs font-bold bg-mary-teal/15 hover:bg-mary-teal/25 text-mary-teal border border-mary-teal/40 px-3 py-2 rounded-xl transition-colors"
+              >
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                Copiar Base64 PNG
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Barra de Diferenciais -->
+  <section class="bg-white border-b border-neutral-200 py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="flex items-start gap-4 p-4 rounded-2xl bg-neutral-50 border border-neutral-100">
+          <div class="p-3 rounded-xl bg-mary-orange/10 text-mary-orange shrink-0">
+            <i data-lucide="cpu" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <h3 class="font-bold text-neutral-900 text-sm">Peças de Qualidade</h3>
+            <p class="text-xs text-neutral-600 mt-1">Componentes originais e primeira linha testados rigorosamente.</p>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-4 p-4 rounded-2xl bg-neutral-50 border border-neutral-100">
+          <div class="p-3 rounded-xl bg-mary-teal/15 text-teal-700 shrink-0">
+            <i data-lucide="shield-check" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <h3 class="font-bold text-neutral-900 text-sm">Garantia no Serviço</h3>
+            <p class="text-xs text-neutral-600 mt-1">Tranquilidade e suporte pós-reparo garantidos pela Mary Cell.</p>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-4 p-4 rounded-2xl bg-neutral-50 border border-neutral-100">
+          <div class="p-3 rounded-xl bg-mary-orange/10 text-mary-orange shrink-0">
+            <i data-lucide="zap" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <h3 class="font-bold text-neutral-900 text-sm">Diagnóstico Rápido</h3>
+            <p class="text-xs text-neutral-600 mt-1">Avaliação precisa e agilidade na entrega do seu smartphone.</p>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-4 p-4 rounded-2xl bg-neutral-50 border border-neutral-100">
+          <div class="p-3 rounded-xl bg-mary-black text-mary-teal shrink-0">
+            <i data-lucide="headphones" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <h3 class="font-bold text-neutral-900 text-sm">Atendimento Direto</h3>
+            <p class="text-xs text-neutral-600 mt-1">Fale diretamente com nossos técnicos via WhatsApp (28) 99949-4380.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Seção de Serviços de Assistência Técnica -->
+  <section id="servicos" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+      <div>
+        <span class="text-xs font-extrabold uppercase tracking-widest text-mary-orange">Laboratório Especializado</span>
+        <h2 class="font-display font-black text-2xl sm:text-4xl text-neutral-900 mt-1">Serviços de Assistência Técnica</h2>
+        <p class="text-neutral-600 text-sm sm:text-base mt-2 max-w-2xl">
+          Selecione o serviço desejado para solicitar um orçamento personalizado ou adicioná-lo diretamente ao seu pedido.
+        </p>
+      </div>
+      <a href="#orcamento" class="inline-flex items-center gap-2 text-sm font-bold text-mary-orange hover:text-mary-orangeBright">
+        Ir para o simulador de orçamento
+        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+      </a>
+    </div>
+
+    <div id="services-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Renderizado dinamicamente via JS -->
+    </div>
+  </section>
+
+  <!-- Simulador / Formulário de Orçamento Interativo -->
+  <section id="orcamento" class="py-16 bg-mary-black text-white">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="bg-mary-card rounded-3xl border border-white/10 p-6 sm:p-10 shadow-2xl">
+        <div class="text-center max-w-2xl mx-auto mb-8">
+          <span class="inline-block px-3 py-1 rounded-full bg-mary-teal/15 text-mary-teal text-xs font-bold uppercase tracking-wider mb-2">
+            Orçamento Sem Compromisso
+          </span>
+          <h2 class="font-display font-black text-2xl sm:text-4xl">Simulador de Orçamento Online</h2>
+          <p class="text-neutral-400 text-sm sm:text-base mt-2">
+            Informe os dados do seu celular abaixo e envie diretamente para o nosso técnico no WhatsApp <strong class="text-white">(28) 99949-4380</strong>.
+          </p>
+        </div>
+
+        <form id="quote-form" onsubmit="handleQuoteSubmit(event)" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <!-- Marca -->
+          <div>
+            <label for="quote-brand" class="block text-xs font-bold uppercase tracking-wider text-neutral-300 mb-2">Marca do Aparelho *</label>
+            <select
+              id="quote-brand"
+              required
+              class="w-full bg-mary-black border border-white/15 rounded-xl px-4 py-3.5 text-sm text-white focus:outline-none focus:border-mary-orange"
+            >
+              <option value="Apple (iPhone)">Apple (iPhone)</option>
+              <option value="Samsung">Samsung</option>
+              <option value="Motorola">Motorola</option>
+              <option value="Xiaomi">Xiaomi</option>
+              <option value="Realme">Realme</option>
+              <option value="Outros">Outros</option>
+            </select>
+          </div>
+
+          <!-- Modelo -->
+          <div>
+            <label for="quote-model" class="block text-xs font-bold uppercase tracking-wider text-neutral-300 mb-2">Modelo do Celular *</label>
+            <input
+              type="text"
+              id="quote-model"
+              required
+              placeholder="Ex: iPhone 13, Galaxy A54, Redmi Note 12..."
+              class="w-full bg-mary-black border border-white/15 rounded-xl px-4 py-3.5 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-mary-orange"
+            />
+          </div>
+
+          <!-- Defeito Apresentado -->
+          <div>
+            <label for="quote-issue" class="block text-xs font-bold uppercase tracking-wider text-neutral-300 mb-2">Defeito Apresentado *</label>
+            <select
+              id="quote-issue"
+              required
+              class="w-full bg-mary-black border border-white/15 rounded-xl px-4 py-3.5 text-sm text-white focus:outline-none focus:border-mary-orange"
+            >
+              <option value="Tela Quebrada / Sem Imagem / Touch Falhando">Tela Quebrada / Sem Imagem / Touch Falhando</option>
+              <option value="Bateria Descarregando Rápido / Estufada">Bateria Descarregando Rápido / Estufada</option>
+              <option value="Não Carrega / Conector com Mau Contato">Não Carrega / Conector com Mau Contato</option>
+              <option value="Aparelho Caiu na Água (Desoxidação)">Aparelho Caiu na Água (Desoxidação)</option>
+              <option value="Não Liga / Reparo em Placa">Não Liga / Reparo em Placa</option>
+              <option value="Câmera Embaçada / Vidro Traseiro Quebrado">Câmera Embaçada / Vidro Traseiro Quebrado</option>
+              <option value="Outro Problema">Outro Problema</option>
+            </select>
+          </div>
+
+          <!-- Nome do Cliente -->
+          <div>
+            <label for="quote-name" class="block text-xs font-bold uppercase tracking-wider text-neutral-300 mb-2">Seu Nome *</label>
+            <input
+              type="text"
+              id="quote-name"
+              required
+              placeholder="Como podemos te chamar?"
+              class="w-full bg-mary-black border border-white/15 rounded-xl px-4 py-3.5 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-mary-orange"
+            />
+          </div>
+
+          <!-- Observações -->
+          <div class="md:col-span-2">
+            <label for="quote-notes" class="block text-xs font-bold uppercase tracking-wider text-neutral-300 mb-2">Detalhes Adicionais (Opcional)</label>
+            <textarea
+              id="quote-notes"
+              rows="2"
+              placeholder="Conte mais detalhes sobre o que aconteceu com o aparelho..."
+              class="w-full bg-mary-black border border-white/15 rounded-xl px-4 py-3 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-mary-orange"
+            ></textarea>
+          </div>
+
+          <!-- Botões de Ação -->
+          <div class="md:col-span-2 flex flex-col sm:flex-row items-center justify-end gap-3 pt-2">
+            <button
+              type="submit"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-mary-orange hover:bg-mary-orangeBright text-white font-extrabold px-8 py-4 rounded-2xl shadow-lg shadow-mary-orange/25 transition-all cursor-pointer"
+            >
+              <i data-lucide="send" class="w-5 h-5"></i>
+              Enviar Orçamento no WhatsApp
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Catálogo de Venda de Acessórios -->
+  <section id="acessorios" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-8 gap-6">
+      <div>
+        <span class="text-xs font-extrabold uppercase tracking-widest text-mary-orange">Loja Oficial Mary Cell</span>
+        <h2 class="font-display font-black text-2xl sm:text-4xl text-neutral-900 mt-1">Acessórios para Celular</h2>
+        <p class="text-neutral-600 text-sm sm:text-base mt-2">
+          Proteção, energia e áudio de alta performance para o seu dia a dia.
+        </p>
+      </div>
+
+      <!-- Filtros por Categoria -->
+      <div id="category-filters" class="flex flex-wrap gap-2">
+        <button onclick="setCategory('Todos')" data-cat="Todos" class="cat-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-mary-black text-white transition-all">Todos</button>
+        <button onclick="setCategory('Capinhas')" data-cat="Capinhas" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-neutral-200 text-neutral-700 hover:bg-neutral-300 transition-all">Capinhas</button>
+        <button onclick="setCategory('Películas 3D')" data-cat="Películas 3D" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-neutral-200 text-neutral-700 hover:bg-neutral-300 transition-all">Películas 3D</button>
+        <button onclick="setCategory('Carregadores & Cabos')" data-cat="Carregadores & Cabos" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-neutral-200 text-neutral-700 hover:bg-neutral-300 transition-all">Carregadores & Cabos</button>
+        <button onclick="setCategory('Fones & Áudio')" data-cat="Fones & Áudio" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-neutral-200 text-neutral-700 hover:bg-neutral-300 transition-all">Fones & Áudio</button>
+        <button onclick="setCategory('Power Banks')" data-cat="Power Banks" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-neutral-200 text-neutral-700 hover:bg-neutral-300 transition-all">Power Banks</button>
+      </div>
+    </div>
+
+    <!-- Grid de Produtos -->
+    <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <!-- Renderizado dinamicamente via JS -->
+    </div>
+
+    <!-- Mensagem caso a busca não encontre nada -->
+    <div id="empty-search" class="hidden text-center py-12 bg-white rounded-3xl border border-neutral-200">
+      <i data-lucide="search-x" class="w-12 h-12 text-neutral-400 mx-auto mb-3"></i>
+      <h3 class="font-bold text-lg text-neutral-800">Nenhum item encontrado</h3>
+      <p class="text-sm text-neutral-500 mt-1">Tente buscar por outro termo ou limpe os filtros.</p>
+      <button onclick="resetFilters()" class="mt-4 px-5 py-2.5 rounded-xl bg-mary-orange text-white text-sm font-bold">Limpar Filtros</button>
+    </div>
+  </section>
+
+  <!-- Rodapé Completo -->
+  <footer class="bg-mary-black text-white border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+        
+        <!-- Coluna 1: Marca -->
+        <div class="space-y-4">
+          <div class="flex items-center gap-3">
+            <img id="footer-logo-img" alt="Logo Mary Cell" class="w-16 h-16 rounded-2xl border-2 border-mary-orange object-cover" />
+            <div>
+              <span class="block text-xs font-bold text-mary-orange uppercase">Assistência Técnica</span>
+              <span class="block font-display font-black text-xl">MARY CELL</span>
+            </div>
+          </div>
+          <p class="text-sm text-neutral-400 leading-relaxed">
+            Referência em manutenção de smartphones e acessórios de qualidade. Atendimento transparente, ágil e com garantia.
+          </p>
+        </div>
+
+        <!-- Coluna 2: Links Rápidos -->
+        <div>
+          <h4 class="font-display font-bold text-base text-white mb-4">Navegação</h4>
+          <ul class="space-y-2.5 text-sm text-neutral-400">
+            <li><a href="#inicio" class="hover:text-mary-orange transition-colors">Início</a></li>
+            <li><a href="#servicos" class="hover:text-mary-orange transition-colors">Serviços de Conserto</a></li>
+            <li><a href="#orcamento" class="hover:text-mary-orange transition-colors">Simulador de Orçamento</a></li>
+            <li><a href="#acessorios" class="hover:text-mary-orange transition-colors">Catálogo de Acessórios</a></li>
+          </ul>
+        </div>
+
+        <!-- Coluna 3: Horário de Funcionamento -->
+        <div>
+          <h4 class="font-display font-bold text-base text-white mb-4">Horário de Atendimento</h4>
+          <ul class="space-y-2.5 text-sm text-neutral-400">
+            <li class="flex items-center gap-2">
+              <i data-lucide="clock" class="w-4 h-4 text-mary-teal"></i>
+              Segunda a Sexta: 08:30 às 18:30
+            </li>
+            <li class="flex items-center gap-2">
+              <i data-lucide="clock" class="w-4 h-4 text-mary-teal"></i>
+              Sábado: 08:30 às 13:00
+            </li>
+            <li class="flex items-center gap-2">
+              <i data-lucide="calendar-off" class="w-4 h-4 text-neutral-500"></i>
+              Domingo: Fechado
+            </li>
+          </ul>
+        </div>
+
+        <!-- Coluna 4: Contato Direto -->
+        <div>
+          <h4 class="font-display font-bold text-base text-white mb-4">Fale Conosco</h4>
+          <div class="space-y-3">
+            <a
+              href="https://wa.me/5528999494380"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex items-center gap-3 p-3 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 transition-colors"
+            >
+              <div class="p-2 rounded-xl bg-emerald-500/20 text-emerald-400">
+                <i data-lucide="phone" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <span class="block text-xs text-neutral-400">WhatsApp & Telefone</span>
+                <span class="font-bold text-sm text-white">(28) 99949-4380</span>
+              </div>
+            </a>
+            <p class="text-xs text-neutral-400 flex items-center gap-2">
+              <i data-lucide="map-pin" class="w-4 h-4 text-mary-orange shrink-0"></i>
+              Atendimento em Loja Física e Delivery Local
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="border-t border-white/10 mt-10 pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-neutral-500 gap-4">
+        <p>© 2026 Assistência Técnica Mary Cell. Todos os direitos reservados.</p>
+        <p>WhatsApp Oficial: <span class="text-neutral-300 font-semibold">(28) 99949-4380</span></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Botão Flutuante do WhatsApp -->
+  <a
+    href="https://wa.me/5528999494380?text=Ol%C3%A1%20Mary%20Cell!%20Vim%20pelo%20site%20e%20gostaria%20de%20atendimento."
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Falar no WhatsApp"
+    class="fixed bottom-5 right-5 z-40 flex items-center gap-2.5 bg-emerald-500 hover:bg-emerald-600 text-white font-bold px-4 py-3.5 rounded-full shadow-2xl shadow-emerald-600/40 transition-transform hover:scale-105"
+  >
+    <i data-lucide="message-circle" class="w-6 h-6"></i>
+    <span class="hidden sm:inline text-sm">WhatsApp</span>
+  </a>
+
+  <!-- Modal de Agendamento / Orçamento Rápido de Serviço -->
+  <div id="service-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl relative animate-fade-in">
+      <button onclick="closeServiceModal()" class="absolute top-5 right-5 p-2 rounded-full bg-neutral-100 hover:bg-neutral-200 text-neutral-700">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <span class="inline-block px-3 py-1 rounded-full bg-mary-orange/15 text-mary-orange text-xs font-bold mb-2">
+        Orçamento / Agendamento
+      </span>
+      <h3 id="modal-service-title" class="font-display font-black text-xl text-neutral-900">Troca de Tela / Display</h3>
+      <p id="modal-service-price" class="text-sm font-semibold text-mary-orange mt-1">A partir de R$ 180,00</p>
+
+      <form onsubmit="submitServiceModal(event)" class="mt-5 space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-neutral-700 uppercase mb-1">Marca e Modelo do Celular *</label>
+          <input
+            type="text"
+            id="modal-device-input"
+            required
+            placeholder="Ex: Samsung Galaxy A32 ou iPhone 11"
+            class="w-full border border-neutral-300 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-mary-orange"
+          />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-neutral-700 uppercase mb-1">Seu Nome *</label>
+          <input
+            type="text"
+            id="modal-client-name"
+            required
+            placeholder="Digite seu nome"
+            class="w-full border border-neutral-300 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-mary-orange"
+          />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2">
+          <button
+            type="button"
+            onclick="addServiceFromModalToCart()"
+            class="w-full py-3 px-4 rounded-xl border-2 border-mary-black text-mary-black font-bold text-xs sm:text-sm hover:bg-neutral-100 transition-colors"
+          >
+            Adicionar ao Carrinho
+          </button>
+          <button
+            type="submit"
+            class="w-full py-3 px-4 rounded-xl bg-mary-orange hover:bg-mary-orangeBright text-white font-bold text-xs sm:text-sm shadow-md transition-colors"
+          >
+            Orçar no WhatsApp
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Drawer Lateral do Carrinho de Compras -->
+  <div id="cart-overlay" onclick="toggleCart(false)" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-xs transition-opacity"></div>
+  <aside id="cart-drawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-white shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+    <!-- Topo do Carrinho -->
+    <div class="p-5 bg-mary-black text-white flex items-center justify-between border-b border-white/10">
+      <div class="flex items-center gap-2.5">
+        <i data-lucide="shopping-bag" class="w-5 h-5 text-mary-orange"></i>
+        <h3 class="font-display font-bold text-lg">Seu Carrinho</h3>
+      </div>
+      <button onclick="toggleCart(false)" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+    </div>
+
+    <!-- Lista de Itens -->
+    <div id="cart-items-container" class="flex-1 overflow-y-auto p-5 space-y-4">
+      <!-- Renderizado dinamicamente -->
+    </div>
+
+    <!-- Rodapé do Carrinho -->
+    <div class="p-5 bg-neutral-50 border-t border-neutral-200 space-y-4">
+      <!-- Opção de Entrega / Retirada -->
+      <div>
+        <label class="block text-xs font-bold uppercase text-neutral-600 mb-2">Forma de Recebimento</label>
+        <div class="grid grid-cols-2 gap-2">
+          <button
+            type="button"
+            id="delivery-pickup"
+            onclick="setDeliveryOption('Retirada na Loja Mary Cell')"
+            class="delivery-opt py-2.5 px-3 rounded-xl text-xs font-bold border-2 border-mary-orange bg-mary-orange/10 text-mary-black"
+          >
+            Retirar na Loja
+          </button>
+          <button
+            type="button"
+            id="delivery-local"
+            onclick="setDeliveryOption('Entrega Local (Delivery)')"
+            class="delivery-opt py-2.5 px-3 rounded-xl text-xs font-bold border border-neutral-300 bg-white text-neutral-600"
+          >
+            Entrega Local
+          </button>
+        </div>
+      </div>
+
+      <!-- Subtotal -->
+      <div class="flex items-center justify-between text-base font-bold text-neutral-900 pt-1">
+        <span>Subtotal Estimado:</span>
+        <span id="cart-subtotal" class="font-display font-black text-xl text-mary-orange">R$ 0,00</span>
+      </div>
+      <p id="cart-consult-note" class="hidden text-[11px] text-neutral-500">
+        * Itens "Sob consulta" terão o valor confirmado pelo técnico no WhatsApp.
+      </p>
+
+      <!-- Botão Finalizar -->
+      <button
+        onclick="checkoutWhatsApp()"
+        class="w-full flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-4 px-6 rounded-2xl shadow-lg transition-all cursor-pointer"
+      >
+        <i data-lucide="message-circle" class="w-5 h-5"></i>
+        Finalizar Pedido pelo WhatsApp
+      </button>
+    </div>
+  </aside>
+
+  <!-- Canvas oculto para gerar a Logo PNG Base64 (iVBOR...) -->
+  <canvas id="logo-generator-canvas" width="600" height="600" class="hidden"></canvas>
+
+  <script>
+    // =========================================================================
+    // 1. GERAÇÃO DINÂMICA DA LOGO OFICIAL MARY CELL EM PNG BASE64 (iVBOR...)
+    // =========================================================================
+    let officialLogoDataURL = '';
+
+    function generateMaryCellLogoBase64() {
+      const canvas = document.getElementById('logo-generator-canvas');
+      const ctx = canvas.getContext('2d');
+      const size = 600;
+
+      // Fundo Laranja Principal (#F36C1D)
+      ctx.fillStyle = '#F36C1D';
+      ctx.fillRect(0, 0, size, size);
+
+      // Triângulo Preto Superior Direito (#0B0B0B)
+      ctx.fillStyle = '#0B0B0B';
+      ctx.beginPath();
+      ctx.moveTo(130, 0);
+      ctx.lineTo(size, 0);
+      ctx.lineTo(size, 360);
+      ctx.closePath();
+      ctx.fill();
+
+      // Triângulo Preto Inferior Esquerdo (#0B0B0B)
+      ctx.beginPath();
+      ctx.moveTo(0, 415);
+      ctx.lineTo(240, size);
+      ctx.lineTo(0, size);
+      ctx.closePath();
+      ctx.fill();
+
+      // Título Superior: "ASSISTÊNCIA TÉCNICA"
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '900 41px Montserrat, Arial, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('ASSISTÊNCIA TÉCNICA', size / 2 + 4, 152);
+
+      // Caixa com borda preta ao redor de "MARY CELL"
+      const boxX = 165;
+      const boxY = 176;
+      const boxW = 270;
+      const boxH = 56;
+      ctx.strokeStyle = '#0B0B0B';
+      ctx.lineWidth = 3.5;
+      ctx.strokeRect(boxX, boxY, boxW, boxH);
+
+      // Texto "MARY CELL"
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '900 38px Montserrat, Arial, sans-serif';
+      ctx.fillText('MARY CELL', size / 2, boxY + boxH / 2 + 2);
+
+      // Círculo Preto Central
+      const cx = 315;
+      const cy = 408;
+      const radius = 122;
+      ctx.fillStyle = '#0B0B0B';
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Texto Curvado "FAÇA SEU ORÇAMENTO" no topo do círculo
+      drawCurvedText(ctx, 'FAÇA SEU ORÇAMENTO', cx, cy, 95, -Math.PI * 0.87, -Math.PI * 0.13);
+
+      // Ícone do Smartphone Verde-Água (#3ED1B7)
+      const phoneX = cx - 34;
+      const phoneY = cy - 66;
+      const phoneW = 60;
+      const phoneH = 112;
+
+      // Corpo do smartphone
+      ctx.fillStyle = '#3ED1B7';
+      roundRect(ctx, phoneX, phoneY, phoneW, phoneH, 9, true, false);
+
+      // Tela preta interna do smartphone
+      ctx.fillStyle = '#0B0B0B';
+      ctx.fillRect(phoneX + 4, phoneY + 13, phoneW - 8, phoneH - 28);
+
+      // Alto-falante e botão home
+      ctx.fillStyle = '#0B0B0B';
+      ctx.fillRect(phoneX + 22, phoneY + 5, 16, 2.5);
+      ctx.beginPath();
+      ctx.arc(phoneX + phoneW / 2, phoneY + phoneH - 7.5, 4, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Engrenagens Laranjas (#F36C1D)
+      drawGear(ctx, phoneX + 2, cy - 10, 17, 11, 10, '#F36C1D', '#0B0B0B');
+      drawGear(ctx, phoneX + 30, cy - 24, 11, 7, 9, '#F36C1D', '#0B0B0B');
+      drawGear(ctx, phoneX + 12, cy - 35, 8, 5, 8, '#F36C1D', '#0B0B0B');
+
+      // Chave de Fenda Laranja à direita do celular
+      const toolX = phoneX + phoneW + 1;
+      // Haste metálica laranja
+      ctx.fillStyle = '#F36C1D';
+      ctx.fillRect(toolX - 2, phoneY + 16, 4, 46);
+      // Ponta
+      ctx.beginPath();
+      ctx.moveTo(toolX - 3, phoneY + 16);
+      ctx.lineTo(toolX + 3, phoneY + 16);
+      ctx.lineTo(toolX + 1.5, phoneY + 10);
+      ctx.lineTo(toolX - 1.5, phoneY + 10);
+      ctx.closePath();
+      ctx.fill();
+      // Cabo da chave de fenda
+      roundRect(ctx, toolX - 7, phoneY + 62, 14, 34, 5, true, false);
+      // Detalhes pretos no cabo
+      ctx.fillStyle = '#0B0B0B';
+      ctx.fillRect(toolX - 3, phoneY + 68, 2, 22);
+      ctx.fillRect(toolX + 1, phoneY + 68, 2, 22);
+
+      // Telefone na parte inferior do círculo "(28)999494380"
+      ctx.fillStyle = '#F36C1D';
+      ctx.font = '700 22px Inter, Arial, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('(28)999494380', cx, cy + 82);
+
+      // Exporta para PNG Base64 (inicia com data:image/png;base64,iVBOR...)
+      officialLogoDataURL = canvas.toDataURL('image/png');
+
+      // Aplica nas imagens da página
+      document.getElementById('header-logo-img').src = officialLogoDataURL;
+      document.getElementById('hero-logo-img').src = officialLogoDataURL;
+      document.getElementById('footer-logo-img').src = officialLogoDataURL;
+    }
+
+    function drawCurvedText(ctx, text, cx, cy, radius, startAngle, endAngle) {
+      ctx.save();
+      ctx.fillStyle = '#F36C1D';
+      ctx.font = '800 20px Montserrat, Arial, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+
+      const totalAngle = endAngle - startAngle;
+      const step = totalAngle / (text.length - 1);
+
+      for (let i = 0; i < text.length; i++) {
+        const angle = startAngle + i * step;
+        ctx.save();
+        ctx.translate(cx + Math.cos(angle) * radius, cy + Math.sin(angle) * radius);
+        ctx.rotate(angle + Math.PI / 2);
+        ctx.fillText(text[i], 0, 0);
+        ctx.restore();
+      }
+      ctx.restore();
+    }
+
+    function drawGear(ctx, x, y, outerR, innerR, teeth, color, holeColor) {
+      ctx.save();
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      const step = (Math.PI * 2) / teeth;
+      for (let i = 0; i < teeth; i++) {
+        const a1 = i * step;
+        const a2 = a1 + step * 0.25;
+        const a3 = a1 + step * 0.5;
+        const a4 = a1 + step * 0.75;
+        ctx.lineTo(x + Math.cos(a1) * innerR, y + Math.sin(a1) * innerR);
+        ctx.lineTo(x + Math.cos(a2) * outerR, y + Math.sin(a2) * outerR);
+        ctx.lineTo(x + Math.cos(a3) * outerR, y + Math.sin(a3) * outerR);
+        ctx.lineTo(x + Math.cos(a4) * innerR, y + Math.sin(a4) * innerR);
+      }
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.fillStyle = holeColor;
+      ctx.beginPath();
+      ctx.arc(x, y, innerR * 0.48, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function roundRect(ctx, x, y, width, height, radius, fill, stroke) {
+      ctx.beginPath();
+      ctx.moveTo(x + radius, y);
+      ctx.lineTo(x + width - radius, y);
+      ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
+      ctx.lineTo(x + width, y + height - radius);
+      ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+      ctx.lineTo(x + radius, y + height);
+      ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
+      ctx.lineTo(x, y + radius);
+      ctx.quadraticCurveTo(x, y, x + radius, y);
+      ctx.closePath();
+      if (fill) ctx.fill();
+      if (stroke) ctx.stroke();
+    }
+
+    function copyLogoBase64() {
+      if (!officialLogoDataURL) return;
+      const tempInput = document.createElement('textarea');
+      tempInput.value = officialLogoDataURL;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast('Código PNG Base64 (iVBOR...) da logo copiado!', 'success');
+      } catch (err) {
+        showToast('Não foi possível copiar automaticamente.', 'error');
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    // =========================================================================
+    // 2. DADOS DE SERVIÇOS E ACESSÓRIOS DA MARY CELL
+    // =========================================================================
+    const WHATSAPP_NUMBER = '5528999494380';
+
+    const servicesData = [
+      {
+        id: 'srv-tela',
+        name: 'Troca de Tela / Display',
+        description: 'Substituição de frontal completa (OLED, AMOLED e Incell) com encaixe perfeito e garantia.',
+        price: 180.00,
+        priceLabel: 'A partir de R$ 180,00',
+        time: '1h a 2h',
+        icon: 'smartphone'
+      },
+      {
+        id: 'srv-bateria',
+        name: 'Troca de Bateria',
+        description: 'Baterias novas de alta durabilidade para devolver a autonomia original do seu celular.',
+        price: 120.00,
+        priceLabel: 'A partir de R$ 120,00',
+        time: '40 min',
+        icon: 'battery-charging'
+      },
+      {
+        id: 'srv-conector',
+        name: 'Conector de Carga',
+        description: 'Reparo ou substituição do conector USB-C, Lightning ou Micro-USB com carregamento turbo.',
+        price: 90.00,
+        priceLabel: 'A partir de R$ 90,00',
+        time: '1h',
+        icon: 'plug-zap'
+      },
+      {
+        id: 'srv-placa',
+        name: 'Reparo em Placa',
+        description: 'Microsoldagem avançada para aparelhos que não ligam, sem sinal, sem imagem ou em curto.',
+        price: 0,
+        priceLabel: 'Sob consulta',
+        time: 'Diagnóstico',
+        icon: 'cpu'
+      },
+      {
+        id: 'srv-desoxidacao',
+        name: 'Desoxidação / Banho Químico',
+        description: 'Limpeza ultrassônica especializada para celulares que tiveram contato com água ou umidade.',
+        price: 110.00,
+        priceLabel: 'A partir de R$ 110,00',
+        time: '2h a 4h',
+        icon: 'droplets'
+      },
+      {
+        id: 'srv-camera',
+        name: 'Troca de Câmera / Vidro Traseiro',
+        description: 'Substituição de lentes, módulos de câmera traseira/frontal e tampa traseira a laser.',
+        price: 130.00,
+        priceLabel: 'A partir de R$ 130,00',
+        time: '1h a 3h',
+        icon: 'camera'
+      }
+    ];
+
+    const productsData = [
+      {
+        id: 'prd-1',
+        name: 'Capa Silicone MagSafe Premium',
+        category: 'Capinhas',
+        price: 49.90,
+        rating: 4.9,
+        badge: 'Mais Vendido',
+        description: 'Interior aveludado anti-riscos e anel magnético compatível com carregamento por indução.',
+        image: 'https://placehold.co/400x320/141414/F36C1D?text=Capa+Silicone+MagSafe'
+      },
+      {
+        id: 'prd-2',
+        name: 'Capa Anti-Impacto Transparente',
+        category: 'Capinhas',
+        price: 34.90,
+        rating: 4.8,
+        badge: 'Proteção Extra',
+        description: 'Bordas reforçadas contra quedas e material resistente ao amarelamento.',
+        image: 'https://placehold.co/400x320/141414/3ED1B7?text=Capa+Anti-Impacto'
+      },
+      {
+        id: 'prd-3',
+        name: 'Película de Vidro 3D Privacidade',
+        category: 'Películas 3D',
+        price: 39.90,
+        rating: 5.0,
+        badge: 'Top Proteção',
+        description: 'Bloqueia a visão lateral da tela e protege contra impactos diretos sem perder sensibilidade.',
+        image: 'https://placehold.co/400x320/0B0B0B/FFFFFF?text=Pelicula+3D+Privacidade'
+      },
+      {
+        id: 'prd-4',
+        name: 'Película Cerâmica Fosca Gamer',
+        category: 'Películas 3D',
+        price: 29.90,
+        rating: 4.7,
+        badge: 'Não Quebra',
+        description: 'Toque ultra deslizante, antirreflexo e resistente a marcas de dedos.',
+        image: 'https://placehold.co/400x320/1C1C1C/F36C1D?text=Pelicula+Ceramica+3D'
+      },
+      {
+        id: 'prd-5',
+        name: 'Carregador Turbo 30W PD USB-C',
+        category: 'Carregadores & Cabos',
+        price: 89.90,
+        rating: 4.9,
+        badge: 'Carga Rápida',
+        description: 'Fonte homologada com proteção contra sobrecarga + cabo reforçado de 1,5m.',
+        image: 'https://placehold.co/400x320/0B0B0B/3ED1B7?text=Carregador+Turbo+30W'
+      },
+      {
+        id: 'prd-6',
+        name: 'Cabo Reforçado Nylon 60W (USB-C / Lightning)',
+        category: 'Carregadores & Cabos',
+        price: 35.00,
+        rating: 4.8,
+        badge: 'Alta Durabilidade',
+        description: 'Trançado em nylon de alta resistência com conectores em alumínio.',
+        image: 'https://placehold.co/400x320/141414/F36C1D?text=Cabo+Nylon+Reforcado'
+      },
+      {
+        id: 'prd-7',
+        name: 'Fone Bluetooth TWS Pro Bass',
+        category: 'Fones & Áudio',
+        price: 119.90,
+        rating: 4.9,
+        badge: 'Lançamento',
+        description: 'Graves potentes, microfone com redução de ruído e estojo com até 24h de bateria.',
+        image: 'https://placehold.co/400x320/0B0B0B/FFFFFF?text=Fone+Bluetooth+TWS'
+      },
+      {
+        id: 'prd-8',
+        name: 'Power Bank 10.000mAh Display LED',
+        category: 'Power Banks',
+        price: 139.90,
+        rating: 5.0,
+        badge: 'Indispensável',
+        description: 'Carregamento rápido portátil com visor digital de porcentagem e duas saídas.',
+        image: 'https://placehold.co/400x320/141414/3ED1B7?text=Power+Bank+10000mAh'
+      }
+    ];
+
+    // Estado da Aplicação
+    let cart = [];
+    let selectedCategory = 'Todos';
+    let searchQuery = '';
+    let deliveryMethod = 'Retirada na Loja Mary Cell';
+    let activeModalService = null;
+
+    // =========================================================================
+    // 3. RENDERIZAÇÃO DE SERVIÇOS E PRODUTOS
+    // =========================================================================
+    function formatBRL(value) {
+      return value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    function renderServices() {
+      const grid = document.getElementById('services-grid');
+      const filtered = servicesData.filter(s =>
+        s.name.toLowerCase().includes(searchQuery) ||
+        s.description.toLowerCase().includes(searchQuery)
+      );
+
+      grid.innerHTML = filtered.map(service => `
+        <div class="bg-white rounded-3xl p-6 border border-neutral-200 shadow-sm hover:shadow-xl hover:border-mary-orange/50 transition-all flex flex-col justify-between group">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-12 h-12 rounded-2xl bg-mary-black text-mary-teal flex items-center justify-center group-hover:bg-mary-orange group-hover:text-white transition-colors">
+                <i data-lucide="${service.icon}" class="w-6 h-6"></i>
+              </div>
+              <span class="inline-flex items-center gap-1 text-xs font-bold px-3 py-1 rounded-full bg-neutral-100 text-neutral-600">
+                <i data-lucide="clock" class="w-3.5 h-3.5 text-mary-orange"></i>
+                ${service.time}
+              </span>
+            </div>
+            <h3 class="font-display font-bold text-lg text-neutral-900">${service.name}</h3>
+            <p class="text-sm text-neutral-600 mt-2 leading-relaxed">${service.description}</p>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-neutral-100 flex items-center justify-between gap-3">
+            <div>
+              <span class="block text-[11px] uppercase font-bold text-neutral-400">Investimento</span>
+              <span class="font-display font-extrabold text-base text-mary-orange">${service.priceLabel}</span>
+            </div>
+            <button
+              onclick="openServiceModal('${service.id}')"
+              class="inline-flex items-center gap-1.5 bg-mary-black hover:bg-mary-orange text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl transition-colors cursor-pointer"
+            >
+              Agendar / Orçar
+            </button>
+          </div>
+        </div>
+      `).join('');
+
+      lucide.createIcons();
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById('products-grid');
+      const emptyBox = document.getElementById('empty-search');
+
+      const filtered = productsData.filter(prod => {
+        const matchCat = selectedCategory === 'Todos' || prod.category === selectedCategory;
+        const matchSearch =
+          prod.name.toLowerCase().includes(searchQuery) ||
+          prod.description.toLowerCase().includes(searchQuery) ||
+          prod.category.toLowerCase().includes(searchQuery);
+        return matchCat && matchSearch;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyBox.classList.remove('hidden');
+        lucide.createIcons();
+        return;
+      }
+
+      emptyBox.classList.add('hidden');
+
+      grid.innerHTML = filtered.map(prod => `
+        <div class="bg-white rounded-3xl overflow-hidden border border-neutral-200 shadow-sm hover:shadow-xl transition-all flex flex-col justify-between group">
+          <div>
+            <div class="relative overflow-hidden bg-mary-dark aspect-[5/4]">
+              <img
+                src="${prod.image}"
+                alt="${prod.name}"
+                onerror="this.src='https://placehold.co/400x320/141414/FFFFFF?text=Mary+Cell+Acessorio'"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+              />
+              <span class="absolute top-3 left-3 bg-mary-orange text-white text-[11px] font-extrabold px-2.5 py-1 rounded-full shadow">
+                ${prod.badge}
+              </span>
+              <span class="absolute bottom-3 right-3 bg-mary-black/85 text-white text-xs font-bold px-2.5 py-1 rounded-lg flex items-center gap-1">
+                <i data-lucide="star" class="w-3.5 h-3.5 text-amber-400 fill-amber-400"></i>
+                ${prod.rating.toFixed(1)}
+              </span>
+            </div>
+
+            <div class="p-5">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-teal-700">${prod.category}</span>
+              <h3 class="font-bold text-base text-neutral-900 mt-1 line-clamp-1">${prod.name}</h3>
+              <p class="text-xs text-neutral-500 mt-1.5 line-clamp-2 leading-relaxed">${prod.description}</p>
+            </div>
+          </div>
+
+          <div class="px-5 pb-5 pt-2 flex items-center justify-between gap-2">
+            <div>
+              <span class="block text-[10px] text-neutral-400 font-semibold uppercase">À vista</span>
+              <span class="font-display font-black text-xl text-neutral-900">${formatBRL(prod.price)}</span>
+            </div>
+            <button
+              onclick="addToCart('${prod.id}', 'product')"
+              class="inline-flex items-center gap-1.5 bg-mary-orange hover:bg-mary-orangeBright text-white font-bold text-xs px-3.5 py-3 rounded-xl shadow-sm transition-all active:scale-95 cursor-pointer"
+            >
+              <i data-lucide="plus" class="w-4 h-4"></i>
+              Adicionar
+            </button>
+          </div>
+        </div>
+      `).join('');
+
+      lucide.createIcons();
+    }
+
+    function setCategory(cat) {
+      selectedCategory = cat;
+      document.querySelectorAll('.cat-btn').forEach(btn => {
+        if (btn.dataset.cat === cat) {
+          btn.className = 'cat-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-mary-black text-white transition-all';
+        } else {
+          btn.className = 'cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-neutral-200 text-neutral-700 hover:bg-neutral-300 transition-all';
+        }
+      });
+      renderProducts();
+    }
+
+    function resetFilters() {
+      selectedCategory = 'Todos';
+      searchQuery = '';
+      document.getElementById('global-search').value = '';
+      setCategory('Todos');
+      renderServices();
+    }
+
+    // =========================================================================
+    // 4. MODAL DE SERVIÇOS E FORMULÁRIO DE ORÇAMENTO WHATSAPP
+    // =========================================================================
+    function openServiceModal(serviceId) {
+      const srv = servicesData.find(s => s.id === serviceId);
+      if (!srv) return;
+      activeModalService = srv;
+
+      document.getElementById('modal-service-title').textContent = srv.name;
+      document.getElementById('modal-service-price').textContent = srv.priceLabel;
+      document.getElementById('modal-device-input').value = '';
+      document.getElementById('modal-client-name').value = '';
+
+      const modal = document.getElementById('service-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeServiceModal() {
+      const modal = document.getElementById('service-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      activeModalService = null;
+    }
+
+    function submitServiceModal(e) {
+      e.preventDefault();
+      if (!activeModalService) return;
+
+      const device = document.getElementById('modal-device-input').value.trim();
+      const client = document.getElementById('modal-client-name').value.trim();
+
+      const text =
+        `Olá *Assistência Técnica Mary Cell*! 📱🔧\n\n` +
+        `Gostaria de agendar / solicitar orçamento:\n` +
+        `• *Cliente:* ${client}\n` +
+        `• *Serviço:* ${activeModalService.name}\n` +
+        `• *Aparelho:* ${device}\n` +
+        `• *Valor de Referência:* ${activeModalService.priceLabel}`;
+
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+      closeServiceModal();
+    }
+
+    function addServiceFromModalToCart() {
+      if (!activeModalService) return;
+      const device = document.getElementById('modal-device-input').value.trim() || 'Aparelho não informado';
+
+      const customId = `${activeModalService.id}-${Date.now()}`;
+      cart.push({
+        id: customId,
+        name: `${activeModalService.name} (${device})`,
+        price: activeModalService.price,
+        isConsult: activeModalService.price === 0,
+        type: 'Serviço Técnico',
+        qty: 1
+      });
+
+      updateCartUI();
+      closeServiceModal();
+      toggleCart(true);
+      showToast('Serviço adicionado ao seu carrinho!', 'success');
+    }
+
+    function handleQuoteSubmit(e) {
+      e.preventDefault();
+      const brand = document.getElementById('quote-brand').value;
+      const model = document.getElementById('quote-model').value.trim();
+      const issue = document.getElementById('quote-issue').value;
+      const name = document.getElementById('quote-name').value.trim();
+      const notes = document.getElementById('quote-notes').value.trim();
+
+      const message =
+        `Olá *Assistência Técnica Mary Cell*! 🛠️📲\n` +
+        `Vim pelo *Simulador de Orçamento Online* do site:\n\n` +
+        `• *Cliente:* ${name}\n` +
+        `• *Marca:* ${brand}\n` +
+        `• *Modelo:* ${model}\n` +
+        `• *Defeito:* ${issue}\n` +
+        (notes ? `• *Observações:* ${notes}\n` : '') +
+        `\nPodem me passar o valor e prazo para esse reparo?`;
+
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    // =========================================================================
+    // 5. CARRINHO DE COMPRAS (DRAWER) E CHECKOUT WHATSAPP
+    // =========================================================================
+    function addToCart(itemId, type) {
+      const existing = cart.find(item => item.id === itemId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        const product = productsData.find(p => p.id === itemId);
+        if (!product) return;
+        cart.push({
+          id: product.id,
+          name: product.name,
+          price: product.price,
+          isConsult: false,
+          type: product.category,
+          qty: 1
+        });
+      }
+
+      updateCartUI();
+      showToast('Item adicionado ao carrinho!', 'success');
+    }
+
+    function changeQty(index, delta) {
+      if (!cart[index]) return;
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) {
+        cart.splice(index, 1);
+      }
+      updateCartUI();
+    }
+
+    function removeCartItem(index) {
+      cart.splice(index, 1);
+      updateCartUI();
+    }
+
+    function setDeliveryOption(option) {
+      deliveryMethod = option;
+      const btnPickup = document.getElementById('delivery-pickup');
+      const btnLocal = document.getElementById('delivery-local');
+
+      if (option.includes('Retirada')) {
+        btnPickup.className = 'delivery-opt py-2.5 px-3 rounded-xl text-xs font-bold border-2 border-mary-orange bg-mary-orange/10 text-mary-black';
+        btnLocal.className = 'delivery-opt py-2.5 px-3 rounded-xl text-xs font-bold border border-neutral-300 bg-white text-neutral-600';
+      } else {
+        btnLocal.className = 'delivery-opt py-2.5 px-3 rounded-xl text-xs font-bold border-2 border-mary-orange bg-mary-orange/10 text-mary-black';
+        btnPickup.className = 'delivery-opt py-2.5 px-3 rounded-xl text-xs font-bold border border-neutral-300 bg-white text-neutral-600';
+      }
+    }
+
+    function updateCartUI() {
+      const badge = document.getElementById('cart-badge');
+      const container = document.getElementById('cart-items-container');
+      const subtotalEl = document.getElementById('cart-subtotal');
+      const consultNote = document.getElementById('cart-consult-note');
+
+      const totalQty = cart.reduce((acc, item) => acc + item.qty, 0);
+      badge.textContent = totalQty;
+
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-12">
+            <div class="w-16 h-16 rounded-full bg-neutral-100 text-neutral-400 flex items-center justify-center mb-3">
+              <i data-lucide="shopping-bag" class="w-8 h-8"></i>
+            </div>
+            <h4 class="font-bold text-neutral-800">Seu carrinho está vazio</h4>
+            <p class="text-xs text-neutral-500 mt-1 max-w-xs">Adicione acessórios ou serviços de assistência técnica para finalizar pelo WhatsApp.</p>
+          </div>
+        `;
+        subtotalEl.textContent = 'R$ 0,00';
+        consultNote.classList.add('hidden');
+        lucide.createIcons();
+        return;
+      }
+
+      let subtotal = 0;
+      let hasConsult = false;
+
+      container.innerHTML = cart.map((item, idx) => {
+        if (item.isConsult) {
+          hasConsult = true;
+        } else {
+          subtotal += item.price * item.qty;
+        }
+
+        return `
+          <div class="flex items-start justify-between gap-3 p-3.5 rounded-2xl bg-neutral-50 border border-neutral-200">
+            <div class="flex-1 min-w-0">
+              <span class="text-[10px] font-bold uppercase text-mary-orange">${item.type}</span>
+              <h4 class="font-bold text-sm text-neutral-900 leading-snug">${item.name}</h4>
+              <p class="text-xs font-extrabold text-neutral-700 mt-1">
+                ${item.isConsult ? 'Sob consulta' : formatBRL(item.price * item.qty)}
+              </p>
+            </div>
+
+            <div class="flex flex-col items-end gap-2">
+              <button onclick="removeCartItem(${idx})" aria-label="Remover item" class="text-neutral-400 hover:text-red-500">
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+              </button>
+              <div class="flex items-center gap-1.5 bg-white border border-neutral-200 rounded-lg px-1.5 py-1">
+                <button onclick="changeQty(${idx}, -1)" class="w-6 h-6 flex items-center justify-center text-neutral-700 font-bold hover:bg-neutral-100 rounded">-</button>
+                <span class="text-xs font-bold w-5 text-center">${item.qty}</span>
+                <button onclick="changeQty(${idx}, 1)" class="w-6 h-6 flex items-center justify-center text-neutral-700 font-bold hover:bg-neutral-100 rounded">+</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      subtotalEl.textContent = formatBRL(subtotal);
+      if (hasConsult) {
+        consultNote.classList.remove('hidden');
+      } else {
+        consultNote.classList.add('hidden');
+      }
+
+      lucide.createIcons();
+    }
+
+    function toggleCart(open) {
+      const overlay = document.getElementById('cart-overlay');
+      const drawer = document.getElementById('cart-drawer');
+
+      if (open) {
+        overlay.classList.remove('hidden');
+        drawer.classList.remove('translate-x-full');
+      } else {
+        overlay.classList.add('hidden');
+        drawer.classList.add('translate-x-full');
+      }
+    }
+
+    function checkoutWhatsApp() {
+      if (cart.length === 0) {
+        showToast('Adicione pelo menos um item ao carrinho primeiro!', 'error');
+        return;
+      }
+
+      let subtotal = 0;
+      const lines = cart.map((item, i) => {
+        const lineTotal = item.isConsult ? 'Sob consulta' : formatBRL(item.price * item.qty);
+        if (!item.isConsult) subtotal += item.price * item.qty;
+        return `${i + 1}. *${item.name}* (${item.qty}x) — ${lineTotal}`;
+      });
+
+      const message =
+        `Olá *Assistência Técnica Mary Cell*! 🛍️📱\n` +
+        `Gostaria de finalizar o seguinte pedido pelo site:\n\n` +
+        `${lines.join('\n')}\n\n` +
+        `• *Recebimento:* ${deliveryMethod}\n` +
+        `• *Subtotal Estimado:* ${formatBRL(subtotal)}\n\n` +
+        `Aguardo confirmação e forma de pagamento!`;
+
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    // =========================================================================
+    // 6. UTILITÁRIOS (BUSCA, MENU MOBILE E TOAST)
+    // =========================================================================
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      menu.classList.toggle('hidden');
+    }
+
+    function showToast(msg, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const bgColor = type === 'success' ? 'bg-mary-black border-mary-teal text-white' : 'bg-red-600 border-red-400 text-white';
+
+      toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-2xl border shadow-xl text-xs sm:text-sm font-bold transition-all ${bgColor}`;
+      toast.innerHTML = `
+        <span class="w-2 h-2 rounded-full ${type === 'success' ? 'bg-mary-teal' : 'bg-white'}"></span>
+        <span>${msg}</span>
+      `;
+
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        setTimeout(() => toast.remove(), 300);
+      }, 3000);
+    }
+
+    // Inicialização ao carregar a página
+    window.addEventListener('DOMContentLoaded', () => {
+      generateMaryCellLogoBase64();
+      renderServices();
+      renderProducts();
+      updateCartUI();
+      lucide.createIcons();
+
+      // Busca global em tempo real
+      document.getElementById('global-search').addEventListener('input', (e) => {
+        searchQuery = e.target.value.toLowerCase().trim();
+        renderServices();
+        renderProducts();
+      });
+    });
+  </script>
+</body>
+</html>
